@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JARVIS AI</title>
+</head>
+<body>
+  <h1>JARVIS</h1>
+  <p>Your Personal AI Assistant</p>
+
+  <input id="q" placeholder="Ask me anything">
+  <button onclick="ask()">Send</button>
+  <p id="a"></p>
+
+  <script>
+    function ask(){
+      fetch("fetch("https://jarvis-ali.repl.co/ask", {
+/ask", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({question: document.getElementById("q").value})
+      })
+      .then(r=>r.json())
+      .then(d=>document.getElementById("a").innerText="JARVIS: " + d.answer);
+    }
+  </script>
+</body>
+</html>
